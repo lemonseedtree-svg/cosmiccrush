@@ -1,0 +1,1079 @@
+<!--the torture chamber-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs Example</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hi+Melody&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Georgia", sans-serif;
+      overflow:hidden;
+      user-select:none;
+      color:#683813;
+    }
+    #main-content {
+      position:relative;
+      top:-4px;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 10px;
+      flex-direction: column;
+      position:relative;
+      left:25%;
+      top:15px;
+    }
+    .tabs button {
+      width:220px;
+      height:1.7em;
+      border-radius:0.1em;
+      margin:0.25em 0 0.25em 0;
+      padding:0.2em;
+      background-color:#DAA345;
+      box-shadow:0 6px #8D6927;
+      border:none;
+      color:#FDF5E7;
+      font-family:"Georgia", sans-serif;
+      font-size:0.95em;
+      font-variant:small-caps;
+
+    }
+
+
+    .tab-button {
+      padding: 10px 20px;
+      cursor: pointer;
+      background-color: #f1f1f1;
+      margin-right: 5px;
+      outline: none;
+    }
+
+    .tab-button:hover {
+      background-color:#B88D15;
+    }
+
+    .tab-button.active {
+      /*background-color: #B88D15;*/
+      border:none;
+      box-shadow: 0 2px #8D6927;
+      transform: translateY(4px);
+
+    }
+
+    .tab-content {
+      background-color:#FAF5E8;
+      display: none;
+      border: 2px solid #CBA556;
+      outline: 2px dashed #E5C986;
+      outline-offset: -7px; /* Moves the outline inside */
+      padding: 10px;
+      width:56.5%;
+      margin-top:10px;
+      float:right;
+      opacity:0;
+      transition: opacity 0.5s ease;
+      position:relative;
+      top:-403px;
+
+    }
+
+    .tab-content.active {
+      display: block;
+      opacity:1;
+    }
+    .tab-button-icon {
+
+    }
+    #banner {
+      display:block;
+      width:75%;
+      height:100px;
+      float:right;
+      justify-content:center;
+      margin:0.3em;
+
+
+    }
+    #banner-img {
+      width:100%;
+      height:100px;
+      object-fit:cover;
+      border-top-left-radius:15px;
+      border-top-right-radius:15px;
+      margin-top:3px;
+      position: relative;
+      top:5px;
+
+    }
+    #under-banner {
+      display:block;
+      width:75%;
+      height:30px;
+      justify-content:center;
+      margin-left:auto;
+      position:absolute;
+      bottom:70px;
+      left:24.7%;
+    }
+    #under-banner-img {
+      height:80px;
+      width:100%;
+      object-fit:cover;
+      border-bottom-left-radius:15px;
+      border-bottom-right-radius:15px;
+      margin-bottom:5px;
+    }
+
+
+    #profile-picture {
+      width:13%;
+      height:22%;
+      object-fit: cover;
+      position: absolute;
+      left:53%;
+      border:10px solid #F2C77B;
+      border-radius:0.2em;
+      outline:2px dashed #FDF5E7;
+      outline-offset:-5px;
+    }
+    a span {
+          background: #FFF;
+          display: block;
+          padding: 5px 15px;
+          border-radius: 5px;
+          border: 2px solid #000;
+        }
+        a:hover {
+          box-shadow: 0 2px 0 #000, 0 2px 0px 2px #f03755;
+        }
+        a:active {
+          top: 4px;
+          padding-bottom: 0px;
+          box-shadow: 0 1px 0 #000;
+        }
+        a {
+          position: relative;
+          float: left;
+          font: normal 22px/25px "Patrick Hand", sans-serif;
+          margin-right: 10px;
+          text-transform: uppercase;
+          color: #000;
+          text-decoration: none;
+          padding-bottom: 3px;
+          border-radius: 5px;
+          box-shadow: 0 2px 0 #000;
+          transition: padding 0.1s, box-shadow 0.1s, top 0.1s;
+          background-image: url('data:image/gif;base64,R0lGODlhBAAEAIABAAAAAAAAACH/C1hNUCBEYXRhWE1QPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS4wLWMwNjEgNjQuMTQwOTQ5LCAyMDEwLzEyLzA3LTEwOjU3OjAxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1LjEgV2luZG93cyIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo5NUY1OENCRDdDMDYxMUUyOTEzMEE1MEM5QzM0NDVBMyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo5NUY1OENCRTdDMDYxMUUyOTEzMEE1MEM5QzM0NDVBMyI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjk1RjU4Q0JCN0MwNjExRTI5MTMwQTUwQzlDMzQ0NUEzIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjk1RjU4Q0JDN0MwNjExRTI5MTMwQTUwQzlDMzQ0NUEzIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+Af/+/fz7+vn49/b19PPy8fDv7u3s6+rp6Ofm5eTj4uHg397d3Nva2djX1tXU09LR0M/OzczLysnIx8bFxMPCwcC/vr28u7q5uLe2tbSzsrGwr66trKuqqainpqWko6KhoJ+enZybmpmYl5aVlJOSkZCPjo2Mi4qJiIeGhYSDgoGAf359fHt6eXh3dnV0c3JxcG9ubWxramloZ2ZlZGNiYWBfXl1cW1pZWFdWVVRTUlFQT05NTEtKSUhHRkVEQ0JBQD8+PTw7Ojk4NzY1NDMyMTAvLi0sKyopKCcmJSQjIiEgHx4dHBsaGRgXFhUUExIREA8ODQwLCgkIBwYFBAMCAQAAIfkEAQAAAQAsAAAAAAQABAAAAgYEEpdoeQUAOw==');
+        }
+        #menu {
+          display:flex;
+          flex-direction:column;
+          background-color:red;
+          padding:15px;
+          margin:0;
+          border:0;
+          width:20%;
+          position:absolute;
+          height:100%
+        }
+        #menu a {
+
+          text-align: center;
+        }
+        .palette {
+          display: inline-block;
+          font-size: 44px;
+          color: #ffffff;
+          border-radius: 2px;
+          padding: 3px 23px;
+          position: relative;
+          top:125px;
+          margin:0;
+        }
+        #palette-1 {
+          background: #F3D582;
+          left:25%;
+        }
+        #palette-2 {
+          background: #DEB641;
+          left:26%;
+        }
+        #palette-3 {
+          background: #A88521;
+          left:27%;
+        }
+        #palette-4 {
+          background: #6E5510;
+          left:28%;
+        }
+        #profile-name {
+          margin:0;
+          position:relative;
+          left:70%;
+          top:20px;
+          display:inline-block;
+        }
+        #name {
+          color:#F2C77B;
+          font-family:"Georgia",sans-serif;
+          font-size:3em;
+          font-weight:bold;
+          text-shadow:0 2px 0 #B59436;
+          display:inline-block;
+
+        }
+        #surname {
+          color:#8D6927;
+          font-family:"Georgia",sans-serif;
+          font-size:3em;
+          font-weight:bold;
+          text-shadow:0 2px 0 #B59436;
+          display:inline-block;
+
+        }
+        #quote {
+          color:#F2C77B;
+          font-size:1.5em;
+
+          padding: 7px 20px 7px 20px;
+          margin:1em;
+        }
+        #quote-box {
+          background-color:#533708;
+          background-size:50%;
+          background-image:url("https://i.postimg.cc/d1K7nnnL/Texture-Yellow.png");
+          width:13.8em;
+          height:4em;
+          border-bottom:0.2em solid #DAA345;
+          position:relative;
+          top:-1px;
+          left:25%
+        }
+        .inventory {
+          background:#FDF5E7;
+          color:#533708;
+          border-top:0.2em solid #DAA345;
+          position:relative;
+          top:18px;
+          left:25%;
+          width:14em;
+          display:flex;
+          justify-content:center;
+          flex-direction: column;
+          padding:0;
+
+        }
+        #inventory-header-logo {
+          display:block;
+          width:45px;
+          height:45px;
+          border-radius:25px;
+          position:absolute;
+          top:-20px;
+          left:85px;
+
+        }
+        .inventory-entry-header {
+          color:#9A670F;
+          font-variant:small-caps;
+          font-weight:bold;
+          margin:0.3em;
+          border:0;
+          padding:0;
+
+
+        }
+        .inventory-entry-caption{
+          display:block;
+          font-size:11px;
+          margin:0.3em;
+          border:0;
+          bottom:3px;
+          padding:0;
+
+        }
+        .inventory-entry {
+          border-bottom:0.1em dashed #DAA345;
+          display:flex;
+          align-items:center;
+          height:60px;
+          margin:0;
+          padding:0;
+        }
+        #entry-text-1 {
+          padding-top:50px;
+          height:70px;
+          overflow:visible;
+          padding-bottom:7px;
+        }
+        .entry-icon {
+          font-size:30px;
+          display:inline;
+          float:left;
+        }
+        .info-entry {
+          border-bottom:0.1em solid #F2C77B;
+          padding:0 4px 27px 4px;
+          margin:0;
+          width:40%;
+          height:26.5px;
+          overflow:hidden;
+          color:#683813;
+        }
+        .info-icon {
+          display:inline-block;
+          background:#DAA345;
+          color:#FDF5E7;
+          height:20px;
+          width:20px;
+          border-radius:30px;
+          text-align:center;
+          padding:0 0.3em 0.7em 0.3em;
+          font-size:16px;
+        }
+        .info-info {
+          display:inline-block;
+          font-variant: small-caps;
+          font-size:1.1em;
+          margin-left:4px;
+          padding-bottom:5px;
+        }
+        /*.bigger {
+          padding:0 0.3em 0.3em 0.3em;
+        }*/
+        .lower {
+          padding:0.3em 0.3em 0.4em 0.3em;
+        }
+        .smaller {
+          font-size:14px;
+        }
+        #design-notes {
+
+          display:inline-block;
+          position:absolute;
+          top:0;
+          left:45%;
+          padding:0.3em;
+        }
+        .design-notes-header {
+          display:flex;
+          font-size:2em;
+          font-variant:small-caps;
+          font-weight:bold;
+          color:#9A670F;
+          padding:0;
+          margin:0;
+        }
+        .design-notes-content {
+          font-size:0.8em;
+          color:#683813;
+          margin-top:8px;
+        }
+        .design-notes-icon {
+          font-size:1.4em;
+          color:#DAA345;
+          margin-right:13px;
+          margin-left:5px;
+          margin-bottom:0.3em;
+        }
+        .likes {
+          background-color:#DAA345;
+          width:24%;
+          height:40%;
+          border-radius:15px;
+          position:absolute;
+          left:45%;
+          top:53%;
+          padding:2px;
+        }
+        .likes-header {
+          font-variant:small-caps;
+          letter-spacing:0.6px;
+          font-size:1.5em;
+          font-weight:bold;
+          color:#FDF5E7;
+          text-shadow: 0 1px 0 #9A670F,0 2px 0 #9A670F;
+          padding-left:2px;
+          padding-top:3px;
+          margin:0;
+          position:relative;
+          left:25%;
+        }
+        .dislikes-header {
+          font-variant:small-caps;
+          letter-spacing:0.6px;
+          font-size:1.5em;
+          font-weight:bold;
+          color:#FDF5E7;
+          text-shadow: 0 1px 0 #9A670F,0 2px 0 #9A670F;
+          padding-left:2px;
+          padding-top:3px;
+          margin:0;
+          position:relative;
+          left:20%;
+        }
+        .likes-icon {
+          color:#FDF5E7;
+          text-shadow:0 1px 0 #9A670F,0 2px 0 #9A670F;
+          position:absolute;
+          transform:rotate(-20deg);
+          margin-top:-0.5em;
+          font-size:65px;
+        }
+        #likes-icon-1 {
+          top:-27%;
+        }
+        #likes-icon-2 {
+          top:47%;
+          left:70%;
+          font-size:80px;
+        }
+        .likes-list {
+          list-style:none;
+          margin:0;
+          padding-left:0.6em;
+          padding-top:6px;
+          color:#683813;
+        }
+        .likes-list ::before {
+          content:"✿";
+          margin:0 8px 0 0;
+          padding:0;
+          color:#FDF5E7;
+          font-size:20px;
+        }
+        .dislikes {
+          background-color:#DAA345;
+          width:24%;
+          height:40%;
+          border-radius:15px;
+          position:absolute;
+          left:72%;
+          top:53%;
+          padding:2px;
+        }
+       #personality-tab {
+         margin-left:5px;
+         border-right:1px solid #DAA345;
+         padding-right:20px;
+         width:25%;
+         text-align:center;
+         display:inline-block;
+       }
+        #personality-icon {
+          font-size:25px;
+
+        }
+        .flower-icon {
+          font-size:25px;
+          display:flex;
+          align-items: center;
+          justify-items:center;
+          text-align:center;
+          width:100%;
+        }
+        .flower-icon-icon {
+          width:100%;
+          display:inline-block;
+        }
+        .flower-icon ::before, .flower-icon ::after {
+          content:'';
+          flex:1;
+          height:7px;
+          border-top:0.1em solid #F2C77B;
+          display:inline-block;
+          width:47%;
+          padding:0;
+          margin-bottom:0;
+          margin-left:5px;
+          margin-right:5px;
+        }
+        .attribute-tabs {
+          display:flex;
+          align-items:center;
+          margin-top:4px;
+        }
+        .attribute-tabs-content {
+          display:inline-flex;
+          flex-direction:column;
+          flex-wrap:wrap;
+          width:100%
+        }
+        .attribute-tabs-header {
+          background:#9A670F;
+          border-radius:0 0.4em 0 0;
+          font-variant:small-caps;
+          font-weight:bold;
+          letter-spacing:0.15em;
+          color:#FDF5E7;
+          filter:drop-shadow(0 2px 0 #DAA345);
+          padding:5px;
+          font-size:15px;
+          width:25%;
+          display:inline-block;
+        }
+        .attribute-tabs-body {
+          width: 24.9%;
+          text-align:center;
+          padding:5px;
+          border:0.1em solid #F2C77B;
+          border-radius: 0 0 0.4em;
+          border-top:0;
+          border-left:0;
+          display:inline-flex;
+        }
+        .attribute-tabs-icon {
+          width:5%;
+          height:26px;
+          margin-right:5px;
+          text-align:center;
+          padding:15px;
+          display:inline-flex;
+          background:#533708;
+          border-radius: 0.4em 0 0 0.4em;
+          color:#F2C77B;
+          font-size:20px;
+        }
+        .others-perception {
+          position:absolute;
+          top:218px;
+          left:35%;
+          width:60%;
+        }
+        .perception-icon {
+          font-size:2em;
+          font-variant:small-caps;
+          font-weight:bold;
+          color:#F2C77B;
+          margin-right:5px;
+          margin-bottom:2px;
+          display:inline-block;
+        }
+        .perception-header {
+          font-variant:small-caps;
+          font-weight:bold;
+          letter-spacing:0.15em;
+          color:#DAA345;
+          margin:0;
+          padding:2px;
+          padding-top:0;
+        }
+        .perception-text {
+          display:flex;
+          font-size:11px;
+          padding-bottom:10px;
+          border-bottom: 2px dashed #F2C77B;
+          margin-top:3px;
+          margin-bottom:2px;
+        }
+        #relationship-synopsis {
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          text-align:center;
+          flex-direction:column;
+        }
+        #relationship-synopsis-icon-icon {
+          font-size:40px;
+          color:#F2C77B;
+          margin:0;
+        }
+        #relationship-synopsis-icon {
+          display:block;
+          margin:2px;
+        }
+        #relationship-synopsis-text {
+          margin-top:3px;
+          font-size:13px;
+
+        }
+        #relationship-synopsis-text-div {
+          width: 70%;
+          height:50px;
+          overflow-wrap:break-word;
+        }
+        .relationship-image {
+          width:180px;
+          height:90px;
+          border-radius:2px;
+          outline:0.4em solid #DAA345;
+          border:0.2em solid #F2C77B;
+          margin-top:2px;
+        }
+        .relationship-image-div {
+
+        }
+        .relationship-left-bar {
+          position:relative;
+          right:280px;
+        }
+        .relationship-progress {
+          margin:0;
+          padding:0;
+        }
+        .relationship-progress-header {
+          font-variant:small-caps;
+          margin:0;
+          font-weight:bold;
+          text-align:left;
+          font-size:14px;
+        }
+        .relationship-progress-icon {
+          color:#F2C77B;
+          text-align:right;
+          position:relative;
+          font-size:22px;
+        }
+
+       .relationship-progress-bar {
+        width: 100%; /* Full width */
+        height: 5px; /* Height of the progress bar */
+        border-radius: 10px; /* Rounded corners */
+        background-color: #f1f1f1; /* Background color */
+        border: none; /* Remove default border */
+         position:relative;
+         bottom:10px;
+      }
+       .relationship-progress-title{
+         padding:0;
+         margin:0;
+         flex:1;
+       }
+
+
+      /* WebKit browsers (Chrome, Safari) */
+      .relationship-progress-bar::-webkit-progress-value {
+        background-color: #DAA345; /* Color of the progress */
+        border-radius: 10px; /* Rounded corners */
+      }
+
+      .relationship-progress-bar::-webkit-progress-bar {
+        background-color: #f1f1f1; /* Background color of the track */
+        border-radius: 10px; /* Rounded corners */
+      }
+
+      /* Firefox */
+      .relationship-progress-bar::-moz-progress-bar {
+        background-color: #DAA345; /* Color of the progress */
+        border-radius: 10px; /* Rounded corners */
+      }
+
+      .relationship-progress-bar::-moz-progress-track {
+        background-color: #f1f1f1; /* Background color of the track */
+        border-radius: 10px; /* Rounded corners */
+      }
+
+      /* Edge and IE */
+      .relationship-progress-bar::-ms-fill {
+        background-color: #DAA345; /* Color of the progress for Edge and IE */
+        border-radius: 10px; /* Rounded corners */
+      }
+      .relationship-right-bar{
+        position:absolute;
+        left:32%;
+        top:150px;
+        text-align:left;
+      }
+      .relationship-name {
+        margin:0;
+        color:#DAA345;
+        font-size:35px;
+        font-variant:small-caps;
+      }
+      .relationship-text {
+        margin:3px;
+        margin-top:5px;
+        font-size:13px;
+        line-height:20px;
+        padding-right:5px;
+      }
+      .quotation {
+         border-left:2px solid #DAA345;
+        margin-top:10px;
+      }
+      .relationship-tab {
+        flex:0 0 100%;
+        width:100%;
+        scroll-snap-align:center;
+
+      }
+      #relationship-tabs-track {
+        display:flex;
+        flex-wrap:nowrap;
+      }
+      #relationship-tabs-slider {
+        width:100%;
+        overflow-y:scroll;
+        scroll-snap-type:x mandatory;
+        -webkit-overflow-scrolling:touch;
+        -ms-overflow-style:none;
+        scrollbar-width:none;
+      }
+      #relationship-tabs-slider ::-webkit-scrollbar {
+        display:none;
+      }
+
+</style>
+</head>
+
+<body>
+<div ontouchstart="" id="menu">
+        <!-- Wireframe 'sketch' buttons -->
+        <a href="#" class="btn"><span>Button</span></a>
+        <a href="#" class="btn"><span>Sketches</span></a>
+    </div>
+
+<div id="banner">
+  <img src="https://i.imgur.com/rOVczsS.png" id="banner-img">
+  <img src="https://th.bing.com/th/id/OIP.SuQYVNuByANPcurSWNrrOQHaEK?w=312&h=180&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3" id="profile-picture">
+</div>
+<div id="main-content">
+  <div>
+   <span class="palette" id="palette-1">☀</span>
+    <span class="palette" id="palette-2">☀</span>
+    <span class="palette" id="palette-3">☀</span>
+    <span class="palette" id="palette-4">☀</span>
+  </div>
+  <div id="profile-name">
+  <span id="name">
+    🌣 Sunny
+  </span>
+  <span id="surname">
+    Goras 🌣
+  </span>
+  </div>
+  <div id="side-bar">
+  <div>
+    <div class="tabs">
+      <button class="tab-button active" onclick="openTab(event, 'Tab1')"><span class="tab-button-icon">⌕</span> BASIC INFORMATION</button>
+      <button class="tab-button" onclick="openTab(event, 'Tab2')"><span class="tab-button-icon">✿</span> PERSONALITY</button>
+      <button class="tab-button" onclick="openTab(event, 'Tab3')"><span class="tab-button-icon">♡</span> RELATIONSHIPS</button>
+      <button class="tab-button" onclick="openTab(event, 'Tab4')"><span class="tab-button-icon">♫</span> MUSIC </button>
+    </div>
+    <div id="quote-box">
+      <p id="quote">"It's another day of sun!"</p>
+    </div>
+    <div class="inventory">
+      <img src="https://i.imgur.com/L85DKjl.png" id="inventory-header-logo">
+      <div id="inventory-1" class="inventory-entry">
+        <p class="entry-icon">🗒</p>
+        <div id="entry-text-1" class="entry-text">
+          <p class="inventory-entry-header">Notebook</p>
+          <p class="inventory-entry-caption">For writing down ideas.</p>
+        </div>
+      </div>
+      <div id="inventory-2" class="inventory-entry">
+        <p class="entry-icon">🖥</p>
+        <div class="entry-text">
+          <p class="inventory-entry-header">Ipod</p>
+          <p class="inventory-entry-caption">For the best tunes only.</p>
+        </div>
+      </div>
+      <div id="inventory-3" class="inventory-entry">
+        <p class="entry-icon">🗒</p>
+        <div class="entry-text">
+          <p class="inventory-entry-header">Notebook</p>
+          <p class="inventory-entry-caption">For writing down ideas.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    </div>
+
+    <!--start of main content-->
+    <div id="Tab1" class="tab-content active">
+      <div>
+        <div class="info-entry">
+          <p class="info-icon smaller">ᝰ.ᐟ</p>
+          <p class="info-info">Sun Goras</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon">𝄜</p>
+          <p class="info-info">August 31st</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon lower">➜</p>
+          <p class="info-info">6'3</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon lower">♂</p>
+          <p class="info-info">He/Him</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon lower">♡</p>
+          <p class="info-info">Pansexual</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon lower">♬</p>
+          <p class="info-info">Folk</p>
+        </div>
+        <div class="info-entry">
+          <p class="info-icon smaller lower">.•° </p>
+          <p class="info-info">ENFP</p>
+        </div>
+        </div>
+      <div id="design-notes">
+        <p class="design-notes-header"><span style="color:#DAA345; margin-right:10px;">Design</span> Notes</p>
+        <p class="design-notes-content"> <span class="design-notes-icon">☀</span>His original design was so ugly the creators have it as an inside joke -- "The Sun disease". Earth apparently has the opposite of this.</p>
+          <p class="design-notes-content"><span class="design-notes-icon">☀</span>He absolutely has a super corny Kiss The Cook apron, what are you talking about?</p>
+          <p class="design-notes-content"><span class="design-notes-icon">☀</span>The big kid in primary school-- puberty tanked him UP.</p>
+      </div>
+      <div class="likes">
+        <p class="likes-icon" id="likes-icon-1">𔓘</p>
+        <h3 class="likes-header">Likes</h3>
+        <ul class="likes-list">
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+        </ul>
+      </div>
+      <div class="dislikes">
+        <h3 class="dislikes-header">Dislikes</h3>
+        <ul class="likes-list">
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+          <li class="likes-entry">Likes</li>
+        </ul>
+        <p class="likes-icon" id="likes-icon-2">𔓘</p>
+      </div>
+    </div>
+    </div>
+    <div id="Tab2" class="tab-content">
+      <div id="personality-tab" style="padding-bottom:50px;">
+        <span id="personality-icon">⚘</span>
+        <p style="font-variant:small-caps; color:#DAA345; padding:0.3em; margin:0; font-weight:bold;">Who is he?</p>
+        <p style="font-size:13px; margin-top:10px;">A gentle giant, his good intentions are often deterred by an intimidating appearance.</p>
+      </div>
+      <div id="music" style="position:absolute; top:0; left:250px; height:150px;">
+        <iframe data-testid="embed-iframe" style="border-radius:12px; position:relative; top:10px; left:5px; margin-bottom:0;" src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?utm_source=generator"  width="95%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe data-testid="embed-iframe" style="border-radius:12px; position:relative; top:13px; left:5px; margin-bottom: 0;" src="https://open.spotify.com/embed/track/4HlFJV71xXKIGcU3kRyttv?utm_source=generator" width="95%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <div class="flower-icon"><span class="flower-icon-icon">✿</span></div>
+      <div id="attributes">
+        <div class="attribute-tabs">
+          <div class="attribute-tabs-icon" style="padding-left:4px; padding-right:22px;">˚ʚ♡ɞ˚</div>
+          <div class="attribute-tabs-content">
+            <div class="attribute-tabs-header" >Affection</div>
+            <div class="attribute-tabs-body">Affectionate</div>
+          </div>
+        </div>
+        <div class="attribute-tabs">
+          <div class="attribute-tabs-icon">𓈒∘☁︎</div>
+          <div class="attribute-tabs-content">
+            <div class="attribute-tabs-header" >Attitude</div>
+            <div class="attribute-tabs-body">Extroverted</div>
+          </div>
+        </div>
+        <div class="attribute-tabs">
+          <div class="attribute-tabs-icon" style="font-size:30px; padding-bottom:20px; padding-left:20px; padding-right:10px;">☔︎︎</div>
+          <div class="attribute-tabs-content">
+            <div class="attribute-tabs-header" >Composure</div>
+            <div class="attribute-tabs-body">Emotional</div>
+          </div>
+        </div>
+      </div>
+      <div class="others-perception">
+        <!--<p class="perception-icon">☀</p>
+        <span style="color:#DAA345; font-size:25px; font-variant:small-caps; font-weight:bold; margin-bottom: 5px;">Others'</span> <p style="margin-bottom:5px; font-size:25px; font-weight:bold; display:inline-block; font-variant:small-caps;">Perception</p>-->
+        <p class="perception-header">Friends</p>
+        <p class="perception-text">
+
+          How do the character's loved ones see them? Keep this description short for the sake of both your profile's appearance and my sanity. </p>
+        <p class="perception-header" style="text-align:right;">Strangers</p>
+          <p class="perception-text">
+
+            How do the character's loved ones see them? Keep this description short for the sake of both your profile's appearance and my sanity. </p>
+        <p class="perception-header">Enemies</p>
+          <p class="perception-text">
+
+            How do the character's loved ones see them? Keep this description short for the sake of both your profile's appearance and my sanity. </p>
+      </div>
+      </div>
+    <div id="Tab3" class="tab-content">
+      <div id="relationship-synopsis">
+        <div id="relationship-synopsis-icon"><p id="relationship-synopsis-icon-icon">☀</p></div>
+        <div id="relationship-synopsis-text-div"><p id="relationship-synopsis-text">How good is this character at making friends? Where are most of their acquaintances from? Have they made a lot of enemies anywhere? Vivamus ut commodo purus. Nullam in consectetur nisl. Donec et libero non nulla aliquam maximus nec ac tortor.</p></div>
+        <div class="flower-icon"><span class="flower-icon-icon">✿</span></div>
+        <div id="relationship-tabs-slider">
+          <div id="relationship-tabs-track">
+            <div class="relationship-tab" id="tab-1"> <!--Neo-->
+              <div class="relationship-left-bar"><!-- left bar-->
+                <div class="relationship-image-div"><img src="https://foodland.ca/wp-content/uploads/2020/12/Recipe_Eggs_SunnySide_Up_A.jpg" class="relationship-image"></div>
+                <div class="relationship-bars"><!--progress bars-->
+                  <div class="relationship-progress" style="position:relative; bottom:5px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Comfort <span class="relationship-progress-icon" style="left:100px;">🛏</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:20px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Trust <span class="relationship-progress-icon" style="position:relative;left:120px;">🖇</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:34px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Respect <span class="relationship-progress-icon" style="left:106px;">🎖</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:absolute; bottom:3px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Fondness <span class="relationship-progress-icon" style="left:95px;">🗪</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar" style="width:190%;"></progress>
+                  </div>
+                </div>
+              </div>
+              <div class="relationship-right-bar">
+                <h2 class="relationship-name">Neo<span style="color:#9A670F; margin-left:10px;">??????</span></h2>
+                <p style="font-size:12px;margin:3px;">(<span style="color:#DAA345;">Friends</span>)</p>
+                <p class="relationship-text">Vivamus ut commodo purus. Nullam in consectetur nisl. Donec et libero non nulla aliquam maximus nec ac tortor. In hac habitasse platea dictumst. Pellentesque dignissim, risus vel molestie fermentum, diam ex mollis lacus, sit amet accumsan ante orci non lacus. Morbi placerat sollicitudin dui quis cursus. Duis eget commodo magna. Nunc sollicitudin nec nisi sit amet luctus. Ut id sagittis lorem. Nulla facilisi. Suspendisse ullamcorper lobortis magna ac porta.</p>
+                <div class="quotation" style="display:flex;">
+                  <img src="https://i.imgur.com/E8VpGLJ.png" class="quotation-icon" style="height:35px;display:inline-block;">
+                  <div class="col-9 font-italic" style="color:#DAA345;display:inline-block;font-variant:small-caps;letter-spacing:0.8px;font-size:15px;margin-left:5px;">Quote about this character. What does your character think about them?</div>
+                </div>
+                </div>
+
+            <div class="relationship-tab" id="tab-2"> <!--Neo-->
+              <div class="relationship-left-bar"><!-- left bar-->
+                <div class="relationship-image-div"><img src="https://foodland.ca/wp-content/uploads/2020/12/Recipe_Eggs_SunnySide_Up_A.jpg" class="relationship-image"></div>
+                <div class="relationship-bars"><!--progress bars-->
+                  <div class="relationship-progress" style="position:relative; bottom:5px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Comfort <span class="relationship-progress-icon" style="left:100px;">🛏</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:20px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Trust <span class="relationship-progress-icon" style="position:relative;left:120px;">🖇</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:34px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Respect <span class="relationship-progress-icon" style="left:106px;">🎖</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:absolute; bottom:3px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Fondness <span class="relationship-progress-icon" style="left:95px;">🗪</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar" style="width:190%;"></progress>
+                  </div>
+                </div>
+              </div>
+              <div class="relationship-right-bar">
+                <h2 class="relationship-name">Neo<span style="color:#9A670F; margin-left:10px;">??????</span></h2>
+                <p style="font-size:12px;margin:3px;">(<span style="color:#DAA345;">Friends</span>)</p>
+                <p class="relationship-text">Vivamus ut commodo purus. Nullam in consectetur nisl. Donec et libero non nulla aliquam maximus nec ac tortor. In hac habitasse platea dictumst. Pellentesque dignissim, risus vel molestie fermentum, diam ex mollis lacus, sit amet accumsan ante orci non lacus. Morbi placerat sollicitudin dui quis cursus. Duis eget commodo magna. Nunc sollicitudin nec nisi sit amet luctus. Ut id sagittis lorem. Nulla facilisi. Suspendisse ullamcorper lobortis magna ac porta.</p>
+                <div class="quotation" style="display:flex;">
+                  <img src="https://i.imgur.com/E8VpGLJ.png" class="quotation-icon" style="height:35px;display:inline-block;">
+                  <div class="col-9 font-italic" style="color:#DAA345;display:inline-block;font-variant:small-caps;letter-spacing:0.8px;font-size:15px;margin-left:5px;">Quote about this character. What does your character think about them?</div>
+                </div>
+                </div>
+            </div>
+            <div class="relationship-tab" id="tab-3"> <!--Neo-->
+              <div class="relationship-left-bar"><!-- left bar-->
+                <div class="relationship-image-div"><img src="https://foodland.ca/wp-content/uploads/2020/12/Recipe_Eggs_SunnySide_Up_A.jpg" class="relationship-image"></div>
+                <div class="relationship-bars"><!--progress bars-->
+                  <div class="relationship-progress" style="position:relative; bottom:5px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Comfort <span class="relationship-progress-icon" style="left:100px;">🛏</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:20px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Trust <span class="relationship-progress-icon" style="position:relative;left:120px;">🖇</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:34px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Respect <span class="relationship-progress-icon" style="left:106px;">🎖</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:absolute; bottom:3px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Fondness <span class="relationship-progress-icon" style="left:95px;">🗪</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar" style="width:190%;"></progress>
+                  </div>
+                </div>
+              </div>
+              <div class="relationship-right-bar">
+                <h2 class="relationship-name">Neo<span style="color:#9A670F; margin-left:10px;">??????</span></h2>
+                <p style="font-size:12px;margin:3px;">(<span style="color:#DAA345;">Friends</span>)</p>
+                <p class="relationship-text">Vivamus ut commodo purus. Nullam in consectetur nisl. Donec et libero non nulla aliquam maximus nec ac tortor. In hac habitasse platea dictumst. Pellentesque dignissim, risus vel molestie fermentum, diam ex mollis lacus, sit amet accumsan ante orci non lacus. Morbi placerat sollicitudin dui quis cursus. Duis eget commodo magna. Nunc sollicitudin nec nisi sit amet luctus. Ut id sagittis lorem. Nulla facilisi. Suspendisse ullamcorper lobortis magna ac porta.</p>
+                <div class="quotation" style="display:flex;">
+                  <img src="https://i.imgur.com/E8VpGLJ.png" class="quotation-icon" style="height:35px;display:inline-block;">
+                  <div class="col-9 font-italic" style="color:#DAA345;display:inline-block;font-variant:small-caps;letter-spacing:0.8px;font-size:15px;margin-left:5px;">Quote about this character. What does your character think about them?</div>
+                </div>
+                </div>
+            </div>
+            <div class="relationship-tab" id="tab-4"> <!--Neo-->
+              <div class="relationship-left-bar"><!-- left bar-->
+                <div class="relationship-image-div"><img src="https://foodland.ca/wp-content/uploads/2020/12/Recipe_Eggs_SunnySide_Up_A.jpg" class="relationship-image"></div>
+                <div class="relationship-bars"><!--progress bars-->
+                  <div class="relationship-progress" style="position:relative; bottom:5px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Comfort <span class="relationship-progress-icon" style="left:100px;">🛏</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:20px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Trust <span class="relationship-progress-icon" style="position:relative;left:120px;">🖇</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:relative; bottom:34px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Respect <span class="relationship-progress-icon" style="left:106px;">🎖</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar"></progress>
+                  </div>
+                  <div class="relationship-progress" style="position:absolute; bottom:3px;">
+                    <div class="relationship-progress-title"><p class="relationship-progress-header">Fondness <span class="relationship-progress-icon" style="left:95px;">🗪</span></p></div>
+                    <progress value="50" max="100" class="relationship-progress-bar" style="width:190%;"></progress>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="relationship-right-bar">
+                <h2 class="relationship-name">Neo<span style="color:#9A670F; margin-left:10px;">??????</span></h2>
+                <p style="font-size:12px;margin:3px;">(<span style="color:#DAA345;">Friends</span>)</p>
+                <p class="relationship-text">Vivamus ut commodo purus. Nullam in consectetur nisl. Donec et libero non nulla aliquam maximus nec ac tortor. In hac habitasse platea dictumst. Pellentesque dignissim, risus vel molestie fermentum, diam ex mollis lacus, sit amet accumsan ante orci non lacus. Morbi placerat sollicitudin dui quis cursus. Duis eget commodo magna. Nunc sollicitudin nec nisi sit amet luctus. Ut id sagittis lorem. Nulla facilisi. Suspendisse ullamcorper lobortis magna ac porta.</p>
+                <div class="quotation" style="display:flex;">
+                  <img src="https://i.imgur.com/E8VpGLJ.png" class="quotation-icon" style="height:35px;display:inline-block;">
+                  <div class="col-9 font-italic" style="color:#DAA345;display:inline-block;font-variant:small-caps;letter-spacing:0.8px;font-size:15px;margin-left:5px;">Quote about this character. What does your character think about them?</div>
+                </div>
+                </div>
+                    </div>
+            </div>
+          </div>
+          </div>
+        </div>
+    </div>
+    <div id="Tab4" class="tab-content">
+      <h2>Content for Tab 4</h2>
+      <p>This is the content for the third tab.</p>
+    </div>
+
+  <div id="under-banner">
+  <img src="https://i.imgur.com/rOVczsS.png" id="under-banner-img">
+
+</div>
+</div>
+
+  <script>
+    function openTab(event, tabId) {
+    // Hide all tab content
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabContents.forEach(content => content.classList.remove('active'));
+
+
+       // Remove active class from all buttons
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => button.classList.remove('active'));
+
+    // Show the selected tab content
+    const selectedContent = document.getElementById(tabId);
+    selectedContent.classList.add('active');
+    setTimeout(() => {
+      selectedContent.style.opacity = 1; // Fade in
+    }, 10); // Small delay to ensure transition works
+
+    // Add active class to the clicked button
+    event.currentTarget.classList.add('active');
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+      const firstTab = document.getElementById('Tab1');
+      firstTab.style.opacity = 1; // Ensure first tab is visible
+    });
+
+  </script>
+</body>
+</html>
+
